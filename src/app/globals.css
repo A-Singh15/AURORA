@@ -45,6 +45,8 @@
 
 :root {
   --radius: 0.625rem;
+  --font-geist-sans: Arial, Helvetica, sans-serif;
+  --font-geist-mono: "SFMono-Regular", Consolas, monospace;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -118,5 +120,234 @@
   }
   body {
     @apply bg-background text-foreground;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 50% -20%, rgb(91 75 188 / 18%), transparent 48%),
+      #090b12;
+    font-feature-settings: "ss01" on, "cv11" on;
+  }
+  ::selection {
+    color: #fff;
+    background: rgb(124 105 232 / 55%);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(167 139 250 / 90%);
+    outline-offset: 3px;
+  }
+  * {
+    scrollbar-color: rgb(113 113 122 / 45%) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+body > div.min-h-screen {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 82% 24%, rgb(85 60 163 / 13%), transparent 34%),
+    radial-gradient(ellipse at 12% 72%, rgb(39 111 135 / 10%), transparent 30%),
+    #090b12;
+}
+
+body > div.min-h-screen > main {
+  width: min(100%, 96rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 4rem);
+}
+
+body > div.min-h-screen > main > section {
+  min-height: clamp(15rem, 29vh, 22rem);
+  max-width: 76rem;
+  margin: 1.5rem auto 1rem;
+  padding: clamp(2rem, 5vw, 4.5rem) 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 2rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(127 105 232 / 17%), transparent 65%),
+    linear-gradient(145deg, rgb(255 255 255 / 5%), rgb(255 255 255 / 1%));
+  box-shadow: 0 24px 80px rgb(0 0 0 / 22%), inset 0 1px rgb(255 255 255 / 7%);
+}
+
+body > div.min-h-screen > main > section h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+body > div.min-h-screen > main > section p {
+  margin-top: 1rem;
+  color: #a6a4b8;
+}
+
+body > div.min-h-screen > main > section button {
+  border: 1px solid rgb(255 255 255 / 12%);
+  background: rgb(255 255 255 / 7%);
+  color: #f4f2ff;
+  transition: background 160ms ease, transform 160ms ease, border-color 160ms ease;
+}
+
+body > div.min-h-screen > main > section button:hover {
+  transform: translateY(-1px);
+  border-color: rgb(167 139 250 / 42%);
+  background: rgb(255 255 255 / 11%);
+}
+
+body > div.min-h-screen > main > .flex-1 {
+  min-height: 24rem;
+  margin-block: 1rem 2rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 1.75rem;
+  background: rgb(17 19 29 / 74%);
+  box-shadow: 0 22px 70px rgb(0 0 0 / 18%);
+}
+
+body > div.min-h-screen > main > .flex-1 > div > div.inline-block {
+  padding: 1rem 1.15rem;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 14%);
+  line-height: 1.65;
+}
+
+body > div.min-h-screen > main > .flex-1 > div > div.bg-blue-100 {
+  background: linear-gradient(145deg, #4f46a5, #433b82);
+  color: #f7f5ff;
+}
+
+body > div.min-h-screen > main > .flex-1 > div > div.bg-green-100 {
+  background: #1b2530;
+  color: #e4e9ef;
+}
+
+body > div.min-h-screen > div:last-child {
+  border-color: rgb(255 255 255 / 8%);
+  background: rgb(9 11 18 / 86%);
+  backdrop-filter: blur(20px);
+}
+
+body > div.min-h-screen > div:last-child > div {
+  max-width: 56rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 1.35rem;
+  background: #151721;
+  box-shadow: 0 18px 55px rgb(0 0 0 / 25%);
+}
+
+body > div.min-h-screen > div:last-child input[type="text"] {
+  min-width: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+body > div.min-h-screen > div:last-child input[type="text"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+body > div.min-h-screen > div:last-child button:last-of-type {
+  min-width: 5.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #8875ef, #6d5bd0);
+  font-weight: 650;
+  box-shadow: 0 7px 22px rgb(109 91 208 / 28%);
+}
+
+body > div.min-h-screen > div:last-child button:last-of-type:hover {
+  background: linear-gradient(135deg, #9a8af4, #7d6de0);
+}
+
+body > div.min-h-screen:not(.dark) {
+  background:
+    radial-gradient(ellipse at 82% 24%, rgb(131 113 228 / 12%), transparent 34%),
+    #f6f7fb;
+}
+
+body > div.min-h-screen:not(.dark) > main > section {
+  border-color: rgb(86 75 145 / 11%);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(144 128 234 / 13%), transparent 65%),
+    linear-gradient(145deg, #fff, #f8f7ff);
+  box-shadow: 0 24px 80px rgb(46 35 108 / 8%);
+}
+
+body > div.min-h-screen:not(.dark) > main > section p {
+  color: #646477;
+}
+
+body > div.min-h-screen:not(.dark) > main > section button {
+  border-color: rgb(86 75 145 / 16%);
+  background: #fff;
+  color: #312e45;
+}
+
+body > div.min-h-screen:not(.dark) > main > .flex-1 {
+  border-color: rgb(86 75 145 / 12%);
+  background: rgb(255 255 255 / 78%);
+  box-shadow: 0 22px 70px rgb(46 35 108 / 7%);
+}
+
+body > div.min-h-screen:not(.dark) > main > .flex-1 > div > div.bg-blue-100 {
+  border-color: transparent;
+  background: linear-gradient(145deg, #6858bc, #5143a3);
+  color: #fff;
+}
+
+body > div.min-h-screen:not(.dark) > main > .flex-1 > div > div.bg-green-100 {
+  border-color: rgb(86 75 145 / 9%);
+  background: #f1f0f8;
+  color: #363344;
+}
+
+body > div.min-h-screen:not(.dark) > div:last-child {
+  border-color: rgb(86 75 145 / 12%);
+  background: rgb(246 247 251 / 88%);
+}
+
+body > div.min-h-screen:not(.dark) > div:last-child > div {
+  border-color: rgb(86 75 145 / 12%);
+  background: #fff;
+}
+
+body > div.min-h-screen:not(.dark) > div:last-child input[type="text"] {
+  color: #242333;
+}
+
+@media (max-width: 640px) {
+  body > div.min-h-screen > main {
+    padding-inline: 0.75rem;
+  }
+
+  body > div.min-h-screen > main > section {
+    min-height: 14rem;
+    margin-top: 0.75rem;
+    border-radius: 1.4rem;
+  }
+
+  body > div.min-h-screen > main > .flex-1 {
+    min-height: 18rem;
+    padding: 0.75rem;
+    border-radius: 1.25rem;
+  }
+
+  body > div.min-h-screen > div:last-child {
+    padding: 0.7rem 0.5rem;
+  }
+
+  body > div.min-h-screen > div:last-child > div {
+    gap: 0.5rem;
+    padding: 0.45rem;
+    border-radius: 1rem;
+  }
+
+  body > div.min-h-screen > div:last-child label {
+    font-size: 0;
+  }
+
+  body > div.min-h-screen > div:last-child button:last-of-type {
+    min-width: 3.5rem;
+    padding-inline: 0.8rem;
   }
 }
